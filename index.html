@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#151b35">
+    <meta name="description" content="Tower Stack — красочная 3D-аркада на точность и реакцию.">
+
+    <title>Tower Stack — 3D Arcade Game</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Главное меню -->
+    <div id="main-menu" class="screen menu-screen active">
+        <div class="menu-content">
+
+            <div class="game-logo">
+                <span class="logo-icon">◆</span>
+                <h1>TOWER<br>STACK</h1>
+            </div>
+
+            <p class="menu-subtitle">
+                Построй самую высокую башню!
+            </p>
+
+            <div class="menu-record">
+                <span>ЛУЧШИЙ РЕЗУЛЬТАТ</span>
+                <strong id="menu-record">0</strong>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="play-button" class="button button-primary">
+                    ▶ ИГРАТЬ
+                </button>
+
+                <button id="settings-button" class="button button-secondary">
+                    ⚙ НАСТРОЙКИ
+                </button>
+            </div>
+
+            <div class="menu-hint">
+                Нажми SPACE или коснись экрана, чтобы установить блок
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Игровой интерфейс -->
+    <div id="game-hud" class="screen hud-screen">
+
+        <div class="hud-top">
+
+            <div class="hud-panel">
+                <span>СЧЁТ</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="hud-panel hud-level">
+                <span id="level">УРОВЕНЬ 1</span>
+            </div>
+
+            <div class="hud-panel">
+                <span>РЕКОРД</span>
+                <strong id="hud-record">0</strong>
+            </div>
+
+        </div>
+
+        <div class="hud-bottom">
+
+            <div class="hud-panel hud-streak">
+                <span>СЕРИЯ</span>
+                <strong id="streak">0</strong>
+            </div>
+
+            <button id="pause-button" class="pause-button" aria-label="Пауза">
+                II
+            </button>
+
+        </div>
+
+        <div class="game-hint">
+            SPACE или касание экрана — установить блок
+        </div>
+
+    </div>
+
+    <!-- Пауза -->
+    <div id="pause-screen" class="screen modal-screen">
+        <div class="modal-content">
+
+            <div class="modal-icon">Ⅱ</div>
+            <h2>ПАУЗА</h2>
+            <p>Игра приостановлена</p>
+
+            <div class="modal-buttons">
+                <button id="continue-button" class="primary-button">
+                    ПРОДОЛЖИТЬ
+                </button>
+
+                <button id="restart-button" class="secondary-button">
+                    НАЧАТЬ ЗАНОВО
+                </button>
+
+                <button id="pause-menu-button" class="secondary-button">
+                    ГЛАВНОЕ МЕНЮ
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Завершение игры -->
+    <div id="game-over-screen" class="screen modal-screen">
+        <div class="modal-content">
+
+            <div class="modal-icon">◆</div>
+            <h2 id="game-over-title">ИГРА ОКОНЧЕНА</h2>
+            <p>Твой результат</p>
+
+            <div class="final-score">
+                <strong id="final-score">0</strong>
+                <span>ОЧКОВ</span>
+            </div>
+
+            <div class="final-record">
+                <span>ЛУЧШИЙ РЕЗУЛЬТАТ</span>
+                <strong id="final-record">0</strong>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="try-again-button" class="primary-button">
+                    ПОПРОБОВАТЬ СНОВА
+                </button>
+
+                <button id="game-over-menu-button" class="secondary-button">
+                    ГЛАВНОЕ МЕНЮ
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Настройки -->
+    <div id="settings-screen" class="screen modal-screen">
+        <div class="modal-content">
+
+            <div class="modal-icon">⚙</div>
+            <h2>НАСТРОЙКИ</h2>
+            <p>Настрой игровой процесс</p>
+
+            <!-- Переключатель звука добавляется из main.js -->
+
+            <button id="settings-back-button" class="secondary-button">
+                НАЗАД
+            </button>
+
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
